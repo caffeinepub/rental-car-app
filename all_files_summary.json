@@ -1,0 +1,23 @@
+{
+  "backend/main.mo": "Motoko actor defining Car and Reservation types with CRUD operations: addCar, getCars, getAvailableCars, createReservation, getReservations, getReservationsByCustomer, and cancelReservation, using in-memory Maps for storage.",
+  "feature_evidence.json": "Feature evidence report mapping three main app features (car browsing, reservation modal, my bookings) and a visual theme to their implementing source files, components, and test IDs.",
+  "frontend-file-summaries.txt": "JSON dictionary providing one-line descriptions of each frontend source file, covering styles, hooks, pages, and components for the car rental app.",
+  "frontend/index.css": "Tailwind base CSS file defining OKLCH-based CSS custom properties for light and dark color themes including background, foreground, card, border, and chart tokens.",
+  "frontend/index.html": "Minimal HTML entry point titled 'Rental Car App' that mounts the React app at the #root div and loads the main.tsx module.",
+  "frontend/src/App.tsx": "Root React component that sets up TanStack Router with a Layout (Navigation, Footer, Toaster) and two routes: BrowseCars at / and MyBookings at /bookings.",
+  "frontend/src/components/BookingCard.tsx": "Card component displaying a reservation's car name, pick-up/return dates, total price, and a color-coded status badge, with a Cancel Booking button that shows a loading spinner while cancelling.",
+  "frontend/src/components/CarCard.tsx": "Car listing card showing an image with category and year badge overlays, specs row (seats, transmission, fuel), price per day, and a Rent Now button with hover lift animation.",
+  "frontend/src/components/FilterBar.tsx": "A filter bar component that lets users filter cars by category (all, economy, compact, SUV, luxury, van) and sort by price, while displaying the total car count.",
+  "frontend/src/components/Footer.tsx": "A simple footer component displaying the current year, brand name, and a referral link to caffeine.ai.",
+  "frontend/src/components/Navigation.tsx": "A sticky navigation header with the DriveEasy logo, desktop and mobile nav links for 'Browse Cars' and 'My Bookings', with active route highlighting.",
+  "frontend/src/components/ReservationModal.tsx": "A modal form for creating a car reservation, collecting customer name, email, and date range, calculating total price, and submitting via the createReservation mutation.",
+  "frontend/src/hooks/useActor.ts": "A hook that creates and caches an ICP backend actor (anonymous or authenticated) based on the current Internet Identity, invalidating dependent queries when the actor changes.",
+  "frontend/src/hooks/useInternetIdentity.ts": "Provides an InternetIdentityProvider and useInternetIdentity hook for managing DFINITY AuthClient login, logout, and identity state with React context.",
+  "frontend/src/hooks/useQueries.ts": "Defines React Query hooks for fetching available cars, all cars, a single car, and customer reservations, plus mutations for creating and cancelling reservations via the backend actor.",
+  "frontend/src/index.css": "Global CSS file that imports fonts, configures Tailwind, and defines a dark automotive theme with custom OKLCH color tokens for amber accents and surface layers.",
+  "frontend/src/main.tsx": "Application entry point that renders the React app wrapped in QueryClientProvider and InternetIdentityProvider.",
+  "frontend/src/pages/BrowseCars.tsx": "Home page that displays available rental cars in a responsive grid with a hero banner, category filter bar, sort controls, loading/error states, and a reservation modal triggered by selecting a car.",
+  "frontend/src/pages/MyBookings.tsx": "Page allowing users to look up their reservations by email, displaying sorted booking cards with status badges and a cancel action that calls the backend cancel mutation.",
+  "frontend/tailwind.config.js": "Tailwind CSS configuration defining a dark automotive theme with custom amber/surface color tokens, display fonts (Rajdhani/Inter), card shadows, amber glow, and fade-in animations.",
+  "project_state.json": "Project state manifest (version 3) describing the rental car app's existing features, image requirements, architectural notes, and feature IDs for the browsing, reservation, bookings, and theming functionality."
+}

@@ -1,0 +1,113 @@
+{
+  "kind": "feature_evidence_report",
+  "features": [
+    {
+      "featureId": "feature-build-a-car-browsing-page-as-the-home-screen-display-all-available-cars-in-a-responsive-grid-of-cards-each-card-shows-the-car-image-make-model-year-category-badge-price-per-day-seats-transmission-and-a-rent-now-button-include-a-filter-bar-to-filter-cars-by-category-and-sort-by-price-low-to-high-high-to-low",
+      "featureTitle": "Build a Car Browsing page as the home screen. Display all available cars in a responsive grid of cards. Each card shows the car image, make, model, year, category badge, price per day, seats, transmission, and a 'Rent Now' button. Include a filter bar to filter cars by category and sort by price (low-to-high, high-to-low).",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/CarCard.tsx",
+        "frontend/src/components/FilterBar.tsx",
+        "frontend/src/pages/BrowseCars.tsx"
+      ],
+      "components": [
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-3"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-build-a-car-detail-reservation-modal-or-page-when-the-user-clicks-rent-now-on-a-car-card-show-full-car-details-all-fields-and-a-reservation-form-where-the-user-enters-name-email-pick-up-date-and-return-date-calculate-and-display-the-total-price-dynamically-based-on-the-number-of-days-on-submit-call-createreservation-on-the-backend",
+      "featureTitle": "Build a Car Detail / Reservation modal or page. When the user clicks 'Rent Now' on a car card, show full car details (all fields) and a reservation form where the user enters: name, email, pick-up date, and return date. Calculate and display the total price dynamically based on the number of days. On submit, call createReservation on the backend.",
+      "files": [
+        "frontend/src/components/ReservationModal.tsx",
+        "frontend/src/pages/BrowseCars.tsx"
+      ],
+      "components": [
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-4"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-build-a-my-bookings-page-where-users-can-look-up-their-reservations-by-email-address-display-all-reservations-in-a-list-showing-car-name-dates-total-price-and-status-badge-confirmed-cancelled-provide-a-cancel-button-for-active-reservations-that-calls-cancelreservation-on-the-backend",
+      "featureTitle": "Build a 'My Bookings' page where users can look up their reservations by email address. Display all reservations in a list showing car name, dates, total price, and status badge (Confirmed, Cancelled). Provide a 'Cancel' button for active reservations that calls cancelReservation on the backend.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/BookingCard.tsx",
+        "frontend/src/pages/MyBookings.tsx"
+      ],
+      "components": [
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-5"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-apply-a-sleek-modern-automotive-inspired-visual-theme-across-the-entire-app-use-a-dark-charcoal-and-deep-slate-color-palette-with-bold-amber-orange-accents-for-ctas-and-highlights-use-a-clean-sans-serif-typeface-with-strong-visual-hierarchy-the-layout-should-feel-premium-spacious-cards-with-subtle-shadows-a-sticky-top-navigation-bar-with-the-app-logo-and-links-to-browse-cars-and-my-bookings-and-smooth-hover-transitions-on-interactive-elements",
+      "featureTitle": "Apply a sleek, modern automotive-inspired visual theme across the entire app. Use a dark charcoal and deep slate color palette with bold amber/orange accents for CTAs and highlights. Use a clean sans-serif typeface with strong visual hierarchy. The layout should feel premium — spacious cards with subtle shadows, a sticky top navigation bar with the app logo and links to 'Browse Cars' and 'My Bookings', and smooth hover transitions on interactive elements.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/BookingCard.tsx",
+        "frontend/src/components/CarCard.tsx",
+        "frontend/src/components/Navigation.tsx",
+        "frontend/src/index.css",
+        "frontend/tailwind.config.js"
+      ],
+      "components": [
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-6"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-generate-and-display-static-hero-and-car-placeholder-images-render-a-full-width-hero-banner-on-the-home-page-using-the-generated-hero-image-use-generated-car-placeholder-images-for-any-car-entries-that-lack-a-real-image-url",
+      "featureTitle": "Generate and display static hero and car placeholder images. Render a full-width hero banner on the home page using the generated hero image. Use generated car placeholder images for any car entries that lack a real image URL.",
+      "files": [
+        "frontend/src/components/CarCard.tsx",
+        "frontend/src/components/ReservationModal.tsx",
+        "frontend/src/pages/BrowseCars.tsx"
+      ],
+      "components": [
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-7"
+      ],
+      "confidence": "high"
+    }
+  ]
+}

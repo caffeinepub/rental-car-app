@@ -1,0 +1,115 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Rajdhani:wght@500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --radius: 0.5rem;
+
+    /* Dark automotive theme - light mode still dark-ish */
+    --background: 0.14 0.008 260;
+    --foreground: 0.95 0.005 260;
+    --card: 0.18 0.01 260;
+    --card-foreground: 0.95 0.005 260;
+    --popover: 0.2 0.01 260;
+    --popover-foreground: 0.95 0.005 260;
+    --primary: 0.72 0.18 55;
+    --primary-foreground: 0.1 0.005 260;
+    --secondary: 0.24 0.012 260;
+    --secondary-foreground: 0.85 0.005 260;
+    --muted: 0.22 0.01 260;
+    --muted-foreground: 0.6 0.01 260;
+    --accent: 0.72 0.18 55;
+    --accent-foreground: 0.1 0.005 260;
+    --destructive: 0.577 0.245 27.325;
+    --destructive-foreground: 0.985 0 0;
+    --border: 0.28 0.012 260;
+    --input: 0.28 0.012 260;
+    --ring: 0.72 0.18 55;
+
+    /* Custom tokens */
+    --amber: 0.72 0.18 55;
+    --amber-bright: 0.78 0.2 60;
+    --amber-dim: 0.55 0.14 55;
+    --surface-1: 0.14 0.008 260;
+    --surface-2: 0.18 0.01 260;
+    --surface-3: 0.22 0.012 260;
+    --surface-4: 0.28 0.014 260;
+  }
+
+  .dark {
+    --background: 0.12 0.008 260;
+    --foreground: 0.95 0.005 260;
+    --card: 0.16 0.01 260;
+    --card-foreground: 0.95 0.005 260;
+    --popover: 0.18 0.01 260;
+    --popover-foreground: 0.95 0.005 260;
+    --primary: 0.72 0.18 55;
+    --primary-foreground: 0.1 0.005 260;
+    --secondary: 0.22 0.012 260;
+    --secondary-foreground: 0.85 0.005 260;
+    --muted: 0.2 0.01 260;
+    --muted-foreground: 0.58 0.01 260;
+    --accent: 0.72 0.18 55;
+    --accent-foreground: 0.1 0.005 260;
+    --destructive: 0.704 0.191 22.216;
+    --destructive-foreground: 0.985 0 0;
+    --border: 0.26 0.012 260;
+    --input: 0.26 0.012 260;
+    --ring: 0.72 0.18 55;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Inter', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Rajdhani', 'Inter', sans-serif;
+    letter-spacing: 0.02em;
+  }
+}
+
+@layer utilities {
+  .text-amber {
+    color: oklch(var(--amber));
+  }
+  .bg-amber {
+    background-color: oklch(var(--amber));
+  }
+  .border-amber {
+    border-color: oklch(var(--amber));
+  }
+  .hover\:bg-amber-bright:hover {
+    background-color: oklch(var(--amber-bright));
+  }
+  .bg-surface-1 {
+    background-color: oklch(var(--surface-1));
+  }
+  .bg-surface-2 {
+    background-color: oklch(var(--surface-2));
+  }
+  .bg-surface-3 {
+    background-color: oklch(var(--surface-3));
+  }
+  .bg-surface-4 {
+    background-color: oklch(var(--surface-4));
+  }
+  .card-glow {
+    box-shadow: 0 4px 24px rgba(0,0,0,0.4), 0 1px 4px rgba(0,0,0,0.3);
+  }
+  .card-glow-hover {
+    box-shadow: 0 8px 40px rgba(0,0,0,0.5), 0 2px 8px rgba(0,0,0,0.4), 0 0 0 1px oklch(var(--amber) / 0.2);
+  }
+  .amber-glow {
+    box-shadow: 0 0 20px oklch(var(--amber) / 0.3);
+  }
+}

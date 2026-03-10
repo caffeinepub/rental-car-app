@@ -1,0 +1,166 @@
+{
+  "kind": "build_request",
+  "title": "Rental Car App — Initial Build",
+  "projectName": "DriveEasy Rentals",
+  "priority": "normal",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "text": "Create a backend data model and actor for the rental car app. Define stable types for: Car (id, make, model, year, category, pricePerDay, imageUrl, seats, transmission, fuelType, available), Reservation (id, carId, customerId, customerName, customerEmail, startDate, endDate, totalPrice, status), and expose CRUD functions: addCar, getCars, getAvailableCars, createReservation, getReservations, getReservationsByCustomer, cancelReservation, and updateReservationStatus.",
+      "target": "backend",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "Rental car app"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Cars can be added and retrieved from stable storage",
+        "Available cars can be filtered (available = true)",
+        "Reservations can be created with customer details, car ID, date range, and total price",
+        "Reservations can be retrieved by customer identifier",
+        "A reservation can be cancelled (status updated to 'Cancelled')",
+        "All state persists across canister upgrades"
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "text": "Seed the backend with at least 8 sample cars across different categories (Economy, SUV, Luxury, Compact, Van) with realistic make/model/year/price data so the app is immediately usable on first load.",
+      "target": "backend",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "browse available cars"
+        ]
+      },
+      "acceptanceCriteria": [
+        "At least 8 cars are present when the app first loads",
+        "Cars span at least 4 different categories",
+        "Each car has pricePerDay, seats, transmission, and fuelType populated"
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "text": "Build a Car Browsing page as the home screen. Display all available cars in a responsive grid of cards. Each card shows the car image, make, model, year, category badge, price per day, seats, transmission, and a 'Rent Now' button. Include a filter bar to filter cars by category and sort by price (low-to-high, high-to-low).",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "browse available cars, view details and pricing"
+        ]
+      },
+      "acceptanceCriteria": [
+        "All available cars are displayed in a grid layout",
+        "Each card shows image, name, category, price/day, seats, and transmission",
+        "Category filter buttons narrow the displayed cars",
+        "Price sort controls reorder the list correctly",
+        "Cars marked unavailable are not shown"
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "text": "Build a Car Detail / Reservation modal or page. When the user clicks 'Rent Now' on a car card, show full car details (all fields) and a reservation form where the user enters: name, email, pick-up date, and return date. Calculate and display the total price dynamically based on the number of days. On submit, call createReservation on the backend.",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "view details and pricing",
+          "make reservations"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Clicking 'Rent Now' opens the detail view with all car information",
+        "Reservation form collects name, email, start date, and end date",
+        "Total price updates live as dates change",
+        "Submitting the form calls createReservation and shows a success confirmation",
+        "Form validates that end date is after start date and all fields are filled"
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "text": "Build a 'My Bookings' page where users can look up their reservations by email address. Display all reservations in a list showing car name, dates, total price, and status badge (Confirmed, Cancelled). Provide a 'Cancel' button for active reservations that calls cancelReservation on the backend.",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "manage their bookings"
+        ]
+      },
+      "acceptanceCriteria": [
+        "User can enter their email to retrieve all their reservations",
+        "Each booking card shows car name, pick-up/return dates, total price, and status",
+        "Active bookings have a visible 'Cancel Booking' button",
+        "Clicking Cancel updates the reservation status to 'Cancelled' and refreshes the list",
+        "Cancelled bookings display a 'Cancelled' badge and no cancel button"
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "text": "Apply a sleek, modern automotive-inspired visual theme across the entire app. Use a dark charcoal and deep slate color palette with bold amber/orange accents for CTAs and highlights. Use a clean sans-serif typeface with strong visual hierarchy. The layout should feel premium — spacious cards with subtle shadows, a sticky top navigation bar with the app logo and links to 'Browse Cars' and 'My Bookings', and smooth hover transitions on interactive elements.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "Rental car app"
+        ]
+      },
+      "acceptanceCriteria": [
+        "A consistent dark charcoal/slate + amber accent theme is applied site-wide",
+        "Sticky navigation bar is present with logo and page links",
+        "Car cards have shadows and smooth hover effects",
+        "All CTA buttons use the amber accent color",
+        "Typography hierarchy is clear and consistent across pages"
+      ]
+    },
+    {
+      "id": "REQ-7",
+      "text": "Generate and display static hero and car placeholder images. Render a full-width hero banner on the home page using the generated hero image. Use generated car placeholder images for any car entries that lack a real image URL.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "Rental car app"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Hero banner is displayed prominently at the top of the Browse Cars page",
+        "Car placeholder image is used when a car's imageUrl is empty",
+        "All images are served from frontend/public/assets/generated"
+      ]
+    }
+  ],
+  "constraints": [
+    "All backend logic must remain in a single Motoko actor in backend/main.mo",
+    "Do not use external databases or third-party APIs",
+    "Do not edit files under frontend/src/hooks/ or frontend/src/components/ui"
+  ],
+  "nonGoals": [
+    "User authentication or Internet Identity login",
+    "Payment processing",
+    "Real-time availability updates or WebSockets",
+    "Admin dashboard for managing car inventory via UI",
+    "GPS or map-based location features",
+    "Email confirmation notifications"
+  ],
+  "imageRequirements": {
+    "required": [
+      "Wide cinematic highway scene at golden hour with a sleek modern car silhouette in the foreground, dark amber sky, dramatic lighting (hero-banner.dim_1400x500.png)",
+      "Clean stylized top-down illustration of a silver sedan on a dark charcoal background, minimal design (car-placeholder.dim_600x400.png)"
+    ],
+    "edits": []
+  }
+}

@@ -1,0 +1,160 @@
+{
+  "kind": "implementation_plan",
+  "version": "1.0",
+  "title": "DriveEasy Rentals — Frontend Implementation",
+  "requirements": [
+    {
+      "id": "REQ-3",
+      "summary": "Build Car Browsing page with filterable grid of available cars",
+      "acceptanceCriteria": [
+        "All available cars are displayed in a grid layout",
+        "Each card shows image, name, category, price/day, seats, and transmission",
+        "Category filter buttons narrow the displayed cars",
+        "Price sort controls reorder the list correctly",
+        "Cars marked unavailable are not shown"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/BrowseCars.tsx",
+          "operation": "create",
+          "description": "Create the main car browsing page. Fetch available cars from backend using getAvailableCars(). Display cars in a responsive grid with filter bar for category (Economy, SUV, Luxury, Compact, Van) and sort controls (price low-to-high, high-to-low). Each car card shows image (using generated placeholder frontend/public/assets/generated/car-placeholder.dim_600x400.png when imageUrl is empty), make, model, year, category badge, pricePerDay, seats, transmission, and a 'Rent Now' button that opens the reservation modal. Include the generated hero banner image at frontend/public/assets/generated/hero-banner.dim_1400x500.png at the top of the page."
+        },
+        {
+          "path": "frontend/src/components/CarCard.tsx",
+          "operation": "create",
+          "description": "Create a reusable car card component that displays car image, make, model, year, category badge, price per day, seats, transmission, and a 'Rent Now' button. Apply hover effects with shadow transitions. Use the generated car placeholder image frontend/public/assets/generated/car-placeholder.dim_600x400.png when car.imageUrl is empty. Accept onClick handler for the 'Rent Now' button."
+        },
+        {
+          "path": "frontend/src/components/FilterBar.tsx",
+          "operation": "create",
+          "description": "Create a filter and sort control bar component. Render category filter buttons (All, Economy, SUV, Luxury, Compact, Van) and a price sort dropdown (Price: Low to High, Price: High to Low). Accept callbacks for filter and sort changes. Style with the amber accent color for active filters."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Wire the BrowseCars page as the home route (/). Add navigation to the sticky header for 'Browse Cars' (/) and 'My Bookings' (/bookings). Ensure the layout includes the sticky navigation bar with app logo and links."
+        }
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "summary": "Build Car Detail and Reservation modal with dynamic price calculation",
+      "acceptanceCriteria": [
+        "Clicking 'Rent Now' opens the detail view with all car information",
+        "Reservation form collects name, email, start date, and end date",
+        "Total price updates live as dates change",
+        "Submitting the form calls createReservation and shows a success confirmation",
+        "Form validates that end date is after start date and all fields are filled"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/ReservationModal.tsx",
+          "operation": "create",
+          "description": "Create a modal component that displays full car details (all fields from Car type) and a reservation form. Form fields: name, email, pick-up date (startDate), return date (endDate). Calculate and display total price dynamically as (endDate - startDate in days) * car.pricePerDay. Validate that endDate > startDate and all fields are filled. On submit, generate a unique reservation ID, call backend createReservation() with the reservation data (use email as customerId), and show a success confirmation message. Close modal after successful submission. Use the car's imageUrl or fallback to generated placeholder frontend/public/assets/generated/car-placeholder.dim_600x400.png."
+        },
+        {
+          "path": "frontend/src/pages/BrowseCars.tsx",
+          "operation": "modify",
+          "description": "Add state to manage the selected car and reservation modal visibility. When a car's 'Rent Now' button is clicked, set the selected car and open the ReservationModal. Pass the selected car to ReservationModal as a prop."
+        }
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "summary": "Build My Bookings page for viewing and cancelling reservations by email",
+      "acceptanceCriteria": [
+        "User can enter their email to retrieve all their reservations",
+        "Each booking card shows car name, pick-up/return dates, total price, and status",
+        "Active bookings have a visible 'Cancel Booking' button",
+        "Clicking Cancel updates the reservation status to 'Cancelled' and refreshes the list",
+        "Cancelled bookings display a 'Cancelled' badge and no cancel button"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/MyBookings.tsx",
+          "operation": "create",
+          "description": "Create the My Bookings page. Render an email input field and a 'Look Up' button. On submission, call backend getReservationsByCustomer(email) to fetch all reservations for that customer. Display each reservation in a card showing car name (fetch car details using the carId), pick-up date (startDate), return date (endDate), total price, and status badge ('Confirmed' or 'Cancelled'). For reservations with status 'confirmed', show a 'Cancel Booking' button. Clicking Cancel calls backend cancelReservation(reservationId) and refreshes the reservation list. Style status badges with appropriate colors (green for Confirmed, red for Cancelled)."
+        },
+        {
+          "path": "frontend/src/components/BookingCard.tsx",
+          "operation": "create",
+          "description": "Create a reusable booking card component that displays reservation details: car name, pick-up and return dates (formatted), total price, status badge, and conditionally a 'Cancel Booking' button (only for 'confirmed' status). Accept an onCancel callback prop for the cancel action. Style with shadows and spacing consistent with the premium theme."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Add a route for /bookings that renders the MyBookings page. Ensure the navigation bar link to 'My Bookings' navigates to this route."
+        }
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "summary": "Apply premium automotive-inspired dark theme with amber accents across the app",
+      "acceptanceCriteria": [
+        "A consistent dark charcoal/slate + amber accent theme is applied site-wide",
+        "Sticky navigation bar is present with logo and page links",
+        "Car cards have shadows and smooth hover effects",
+        "All CTA buttons use the amber accent color",
+        "Typography hierarchy is clear and consistent across pages"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/index.css",
+          "operation": "modify",
+          "description": "Define the global dark automotive theme. Set body background to dark charcoal (#1a1a1a or similar slate tone). Define CSS custom properties for the color palette: --color-bg-dark (charcoal), --color-bg-card (slightly lighter slate), --color-accent (amber/orange #ff9500 or similar), --color-text-primary (white/off-white), --color-text-secondary (gray). Apply base typography styles with a clean sans-serif font stack and clear hierarchy (larger font sizes and bold weights for headings). Ensure smooth transitions are set globally for interactive elements."
+        },
+        {
+          "path": "frontend/tailwind.config.js",
+          "operation": "modify",
+          "description": "Extend the Tailwind theme to include custom colors matching the automotive palette: bg-dark (charcoal), bg-card (slate), accent (amber), text-primary, text-secondary. Add boxShadow utilities for card shadows and hover effects. Configure the sans-serif font family if needed."
+        },
+        {
+          "path": "frontend/src/components/Navigation.tsx",
+          "operation": "create",
+          "description": "Create a sticky navigation bar component. Include the app logo ('DriveEasy Rentals' text or a simple icon) on the left and navigation links ('Browse Cars', 'My Bookings') on the right. Apply the dark background with subtle border or shadow. Make it sticky at the top using Tailwind (sticky top-0 z-50). Style links with hover effects using the amber accent color."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Import and render the Navigation component at the top of the app layout, above the routed pages. Ensure the layout wrapper applies the dark background color from the theme."
+        },
+        {
+          "path": "frontend/src/components/CarCard.tsx",
+          "operation": "modify",
+          "description": "Apply the premium card styling: use bg-card background color, add shadow (shadow-lg), rounded corners, and a smooth hover effect that increases shadow and slightly lifts the card (transform scale or translateY). Style the 'Rent Now' button with the amber accent background color and hover transition."
+        },
+        {
+          "path": "frontend/src/components/BookingCard.tsx",
+          "operation": "modify",
+          "description": "Apply consistent card styling: bg-card background, shadow-lg, rounded corners, and appropriate spacing. Style the 'Cancel Booking' button with the amber accent color and hover effects."
+        }
+      ]
+    },
+    {
+      "id": "REQ-7",
+      "summary": "Integrate generated hero and car placeholder images into the frontend",
+      "acceptanceCriteria": [
+        "Hero banner is displayed prominently at the top of the Browse Cars page",
+        "Car placeholder image is used when a car's imageUrl is empty",
+        "All images are served from frontend/public/assets/generated"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/BrowseCars.tsx",
+          "operation": "modify",
+          "description": "Add a hero banner section at the top of the page using the generated hero image at frontend/public/assets/generated/hero-banner.dim_1400x500.png. Render it as a full-width <img> or background image with appropriate styling (e.g., object-cover, max height). Ensure the hero is positioned above the filter bar and car grid."
+        },
+        {
+          "path": "frontend/src/components/CarCard.tsx",
+          "operation": "modify",
+          "description": "Update the car image rendering logic to use the generated car placeholder image frontend/public/assets/generated/car-placeholder.dim_600x400.png when car.imageUrl is empty or invalid. Reference the image using the full workspace path."
+        },
+        {
+          "path": "frontend/src/components/ReservationModal.tsx",
+          "operation": "modify",
+          "description": "Update the car detail image rendering to use the generated car placeholder image frontend/public/assets/generated/car-placeholder.dim_600x400.png when car.imageUrl is empty or invalid."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "frontend/src/index.css": "Global styles with a premium dark automotive theme using OKLCH color tokens, custom amber accent colors, surface layers, Inter + Rajdhani fonts, and utility classes for card shadows and amber glow effects.",
+  "frontend/tailwind.config.js": "Extended Tailwind config with custom amber and surface color tokens, Rajdhani display font, card shadow utilities, and fade-in animation keyframes.",
+  "frontend/src/hooks/useQueries.ts": "React Query hooks for all backend operations: fetching available/all cars, reservations by customer, creating reservations, and cancelling reservations with proper cache invalidation.",
+  "frontend/src/App.tsx": "Root app component with TanStack Router setup, Layout component with Navigation/Footer/Toaster, and routes for BrowseCars (/) and MyBookings (/bookings).",
+  "frontend/src/components/Navigation.tsx": "Sticky top navigation bar with DriveEasy logo, amber-accented active link highlighting, and a responsive mobile hamburger menu.",
+  "frontend/src/components/Footer.tsx": "App footer with copyright year, caffeine.ai attribution link with UTM tracking, and amber-styled heart icon.",
+  "frontend/src/components/FilterBar.tsx": "Filter and sort control bar with category pill buttons (All/Economy/Compact/SUV/Luxury/Van) and a price sort dropdown, with amber active state styling.",
+  "frontend/src/components/CarCard.tsx": "Reusable car card with image (with placeholder fallback), category/year badges, specs row, price display, and amber-styled Rent Now button with hover lift effect.",
+  "frontend/src/components/ReservationModal.tsx": "Full-screen modal with car details, reservation form (name/email/dates), live total price calculation, form validation, backend submission with loading state, and a success confirmation view.",
+  "frontend/src/components/BookingCard.tsx": "Booking card displaying car name, pick-up/return dates, total price, status badge (green/red), and a conditional Cancel Booking button with loading state.",
+  "frontend/src/pages/BrowseCars.tsx": "Home page with hero banner, filter bar, and responsive car grid with loading skeletons, error/empty states, and reservation modal integration.",
+  "frontend/src/pages/MyBookings.tsx": "My Bookings page with email lookup form, sorted reservation list using BookingCard components, and cancel functionality with toast notifications."
+}

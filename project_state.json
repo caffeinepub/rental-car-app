@@ -1,0 +1,91 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectStateVersion": 3,
+  "summary": "A rental car app where users can browse available cars, view details and pricing, make reservations, and manage their bookings.",
+  "architectural_notes": [],
+  "known_issues": [],
+  "isFixRequest": false,
+  "imageRequirements": "## Required Images\n- Wide cinematic highway scene at golden hour with a sleek modern car silhouette in the foreground, dark amber sky, dramatic lighting (hero-banner.dim_1400x500.png)\n- Clean stylized top-down illustration of a silver sedan on a dark charcoal background, minimal design (car-placeholder.dim_600x400.png)",
+  "existing_features": [
+    {
+      "id": "feature-build-a-car-browsing-page-as-the-home-screen-display-all-available-cars-in-a-responsive-grid-of-cards-each-card-shows-the-car-image-make-model-year-category-badge-price-per-day-seats-transmission-and-a-rent-now-button-include-a-filter-bar-to-filter-cars-by-category-and-sort-by-price-low-to-high-high-to-low",
+      "title": "Build a Car Browsing page as the home screen. Display all available cars in a responsive grid of cards. Each card shows the car image, make, model, year, category badge, price per day, seats, transmission, and a 'Rent Now' button. Include a filter bar to filter cars by category and sort by price (low-to-high, high-to-low).",
+      "reqIds": [
+        "REQ-3"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-build-a-car-detail-reservation-modal-or-page-when-the-user-clicks-rent-now-on-a-car-card-show-full-car-details-all-fields-and-a-reservation-form-where-the-user-enters-name-email-pick-up-date-and-return-date-calculate-and-display-the-total-price-dynamically-based-on-the-number-of-days-on-submit-call-createreservation-on-the-backend",
+      "title": "Build a Car Detail / Reservation modal or page. When the user clicks 'Rent Now' on a car card, show full car details (all fields) and a reservation form where the user enters: name, email, pick-up date, and return date. Calculate and display the total price dynamically based on the number of days. On submit, call createReservation on the backend.",
+      "reqIds": [
+        "REQ-4"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-build-a-my-bookings-page-where-users-can-look-up-their-reservations-by-email-address-display-all-reservations-in-a-list-showing-car-name-dates-total-price-and-status-badge-confirmed-cancelled-provide-a-cancel-button-for-active-reservations-that-calls-cancelreservation-on-the-backend",
+      "title": "Build a 'My Bookings' page where users can look up their reservations by email address. Display all reservations in a list showing car name, dates, total price, and status badge (Confirmed, Cancelled). Provide a 'Cancel' button for active reservations that calls cancelReservation on the backend.",
+      "reqIds": [
+        "REQ-5"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-apply-a-sleek-modern-automotive-inspired-visual-theme-across-the-entire-app-use-a-dark-charcoal-and-deep-slate-color-palette-with-bold-amber-orange-accents-for-ctas-and-highlights-use-a-clean-sans-serif-typeface-with-strong-visual-hierarchy-the-layout-should-feel-premium-spacious-cards-with-subtle-shadows-a-sticky-top-navigation-bar-with-the-app-logo-and-links-to-browse-cars-and-my-bookings-and-smooth-hover-transitions-on-interactive-elements",
+      "title": "Apply a sleek, modern automotive-inspired visual theme across the entire app. Use a dark charcoal and deep slate color palette with bold amber/orange accents for CTAs and highlights. Use a clean sans-serif typeface with strong visual hierarchy. The layout should feel premium — spacious cards with subtle shadows, a sticky top navigation bar with the app logo and links to 'Browse Cars' and 'My Bookings', and smooth hover transitions on interactive elements.",
+      "reqIds": [
+        "REQ-6"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-generate-and-display-static-hero-and-car-placeholder-images-render-a-full-width-hero-banner-on-the-home-page-using-the-generated-hero-image-use-generated-car-placeholder-images-for-any-car-entries-that-lack-a-real-image-url",
+      "title": "Generate and display static hero and car placeholder images. Render a full-width hero banner on the home page using the generated hero image. Use generated car placeholder images for any car entries that lack a real image URL.",
+      "reqIds": [
+        "REQ-7"
+      ],
+      "version": 1
+    }
+  ],
+  "new_feature_requests": [
+    {
+      "id": "AR-1",
+      "summary": "Browse available cars with details and pricing",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-2",
+      "summary": "Make car reservations",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-3",
+      "summary": "Manage bookings (view, edit, cancel)",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-4",
+      "summary": "Create a backend data model and actor for the rental car app. Define stable types for: Car (id, make, model, year, category, pricePerDay, imageUrl, seats, transmission, fuelType, available), Reservation (id, carId, customerId, customerName, customerEmail, startDate, endDate, totalPrice, status), and expose CRUD functions: addCar, getCars, getAvailableCars, createReservation, getReservations, getReservationsByCustomer, cancelReservation, and updateReservationStatus.",
+      "reqIds": [
+        "REQ-1"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-5",
+      "summary": "Seed the backend with at least 8 sample cars across different categories (Economy, SUV, Luxury, Compact, Van) with realistic make/model/year/price data so the app is immediately usable on first load.",
+      "reqIds": [
+        "REQ-2"
+      ],
+      "status": "pending"
+    }
+  ],
+  "gameProjectType": "none",
+  "projectName": "Rental Car App",
+  "clarification_mode": "instant",
+  "clarification_rounds": 0
+}
